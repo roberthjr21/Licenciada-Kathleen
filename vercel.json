@@ -1,31 +1,20 @@
 {
-  "buildCommand": "node scripts/preparar.mjs",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/preview-vercel.mjs",
   "outputDirectory": "dist",
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.public.blob.vercel-storage.com; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=()"
-        }
-      ]
-    }
+  "functions": {
+    "api/homenaje.js": { "includeFiles": "{web,fotos}/**", "maxDuration": 35 }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/api/homenaje?__homenaje_path=/" },
+    { "source": "/index.html", "destination": "/api/homenaje?__homenaje_path=/" },
+    { "source": "/estilos.css", "destination": "/api/homenaje?__homenaje_path=/estilos.css" },
+    { "source": "/album.js", "destination": "/api/homenaje?__homenaje_path=/album.js" },
+    { "source": "/homenaje.js", "destination": "/api/homenaje?__homenaje_path=/homenaje.js" },
+    { "source": "/media/:file", "destination": "/api/homenaje?__homenaje_path=/media/:file" },
+    { "source": "/fonts/:file", "destination": "/api/homenaje?__homenaje_path=/fonts/:file" },
+    { "source": "/api/fotos", "destination": "/api/homenaje?__homenaje_path=/api/fotos" },
+    { "source": "/api/fotos/:parts*", "destination": "/api/homenaje?__homenaje_path=/api/fotos/:parts*" }
   ]
 }

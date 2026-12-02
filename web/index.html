@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf7f2">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Una carta de Robert y un álbum familiar para celebrar la graduación de Kathleen.">
+  <title>Licenciada Kathleen</title>
+  <link rel="stylesheet" href="/estilos.css">
+  <script src="/homenaje.js" type="module"></script>
+  <script src="/album.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="#inicio"><span class="monogram" aria-hidden="true">K</span> <span>Licenciada Kathleen</span></a>
+      <nav aria-label="Homenaje"><a href="#carta">La carta</a><a href="#album">Álbum familiar</a></nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="shell hero" id="inicio" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <h1 id="titulo" aria-label="Licenciada Kathleen">
+          <span class="title-word title-prefix" aria-hidden="true">Licenciada</span>
+          <span class="title-word title-name" aria-hidden="true">Kathleen</span>
+        </h1>
+        <p>Hoy celebramos tu graduación en educación infantil. Te dejamos una carta y un álbum para que vuelvas a este día cuando quieras.</p>
+        <div class="actions">
+          <a class="button primary" href="#carta">Ver la carta</a>
+          <a class="button outline" href="#album">Ver el álbum</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <span class="spark star-top" aria-hidden="true">✦</span>
+        <span class="spark star-bottom" aria-hidden="true">✧</span>
+        <div class="back-print" aria-hidden="true"></div>
+        <figure class="hero-photo">
+          <img src="/media/recuerdo-09.webp" width="513" height="636" alt="Un abrazo en una de las fotos familiares">
+          <figcaption>Con todo nuestro cariño</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="letter-section" id="carta" aria-labelledby="carta-titulo">
+      <div class="shell letter-grid">
+        <div class="letter-intro">
+          <p class="eyebrow">De Robert para su hermana</p>
+          <h2 id="carta-titulo">Una carta para ti</h2>
+          <p>De todos los nombres que tienes, mi favorito siempre va a ser «mi hermana».</p>
+        </div>
+        <div class="letter-stage" id="scene">
+          <div class="env-wrap" id="env-wrap">
+            <button class="env" id="abrir-carta" type="button" aria-expanded="false" aria-controls="contenido-carta">
+              <span class="envelope" aria-hidden="true">
+                <span class="env-back"></span><span class="env-paper"></span><span class="env-flap"></span><span class="env-pocket"></span><span class="env-seal">K</span>
+              </span>
+              <span class="env-label">Toca el sobre para leer</span>
+            </button>
+          </div>
+          <div class="letter-wrap" id="contenido-carta" hidden>
+            <article class="letter-paper" tabindex="-1" aria-labelledby="saludo">
+              <h3 id="saludo">Kathleen,</h3>
+              <p>Mientras escogía las fotos para tu video, pensaba en qué decirte cuando se acabara la música. Al final quise dejarte esto por escrito para que lo puedas volver a leer cuando quieras.</p>
+              <p>Qué bonito poder llamarte licenciada, hermana. Me alegra muchísimo verte llegar a este día y me siento muy orgulloso de ti. Te quiero mucho.</p>
+              <p>Un abrazo de tu hermano,<br><em>Robert</em></p>
+            </article>
+            <button class="text-button" id="guardar-carta" type="button">Guardar en el sobre</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell album-section" id="album" aria-labelledby="album-title">
+      <div class="section-head">
+        <div>
+          <h2 id="album-title">Álbum familiar</h2>
+          <p>Comparte una foto con unas palabras para Kathleen.</p>
+        </div>
+        <button class="button primary" type="button" id="abrir-aporte" aria-expanded="false" aria-controls="aporte"><span aria-hidden="true">+</span> Añadir una foto</button>
+      </div>
+      <form id="aporte" class="upload" hidden>
+        <label for="foto">Tu foto</label>
+        <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="ayuda-foto">
+        <p class="help" id="ayuda-foto">JPG, PNG o WebP, hasta 15 MB.</p>
+        <label for="dedicatoria">Mensaje <span class="help">(opcional)</span></label>
+        <textarea id="dedicatoria" name="dedicatoria" maxlength="160" rows="3" placeholder="Escribe un recuerdo para Kathleen"></textarea>
+        <p>Quienes tengan acceso al álbum podrán ver y descargar tu foto. Puedes eliminarla desde este navegador mientras conserves los datos del sitio.</p>
+        <div class="actions">
+          <button class="button primary" type="submit">Compartir en el álbum</button>
+          <button class="button outline" id="cerrar-aporte" type="button">Cerrar</button>
+        </div>
+        <p id="aporte-feedback" class="feedback" role="status"></p>
+      </form>
+      <p id="album-feedback" class="feedback" role="status"></p>
+      <ul id="photos" class="photos" aria-label="Recuerdos familiares"></ul>
+      <noscript><p>Activa JavaScript para abrir la carta y usar el álbum.</p></noscript>
+    </section>
+  </main>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-inner">
+      <div class="viewer-head">
+        <h2 id="viewer-title">Recuerdo familiar</h2>
+        <button class="text-button" type="button" id="dismiss" autofocus>Cerrar <span aria-hidden="true">×</span></button>
+      </div>
+      <img id="full-photo" alt="">
+      <p id="photo-message" hidden></p>
+      <div class="viewer-actions">
+        <a class="button outline" id="download-photo" download>Descargar foto</a>
+        <button class="text-button" type="button" id="remove-photo" hidden>Eliminar mi foto</button>
+      </div>
+      <p id="photo-feedback" class="feedback" role="status"></p>
+    </div>
+  </dialog>
+  <footer><div class="shell footer-inner"><span class="monogram" aria-hidden="true">K</span><span>Para Kathleen, con cariño de su familia.</span></div></footer>
+</body>
+</html>
