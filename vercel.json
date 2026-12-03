@@ -1,10 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node scripts/preview-vercel.mjs",
+  "buildCommand": "node scripts/preparar.mjs",
   "outputDirectory": "dist",
   "functions": {
-    "api/homenaje.js": { "includeFiles": "{web,fotos}/**", "maxDuration": 35 }
+    "api/homenaje.js": { "includeFiles": "{index.html,estilos.css,homenaje.js,album.js,fonts/**,fotos/**}", "maxDuration": 35 }
   },
   "rewrites": [
     { "source": "/", "destination": "/api/homenaje?__homenaje_path=/" },

@@ -34,7 +34,7 @@ function fakeBlob() {
 
 function fixture() {
   const blob = fakeBlob();
-  const site = createHomenaje(env, token => privateAlbum(token, blob));
+  const site = createHomenaje(env, (token, environment) => privateAlbum(token, environment, blob));
   function call(path, cookie, init = {}) {
     const headers = new Headers(init.headers);
     if (cookie) headers.set('Cookie', cookie);
@@ -54,7 +54,7 @@ function fixture() {
 test('preview host, rewrite and signed ownership cookie', async () => {
   const {site, call, newBrowser} = fixture();
   assert.equal((await site.fetch(new Request('https://licenciada-kathleen.vercel.app/'))).status, 404);
-  assert.equal((await createHomenaje({...env, VERCEL_ENV: 'production'}).fetch(new Request(origin))).status, 404);
+  assert.equal((await createHomenaje({...env, VERCEL_ENV: 'development'}).fetch(new Request(origin))).status, 404);
   assert.equal((await call('/api/fotos')).status, 401);
   const cookie = await newBrowser();
   const tampered = cookie.replace(/.$/, end => end === 'A' ? 'B' : 'A');
@@ -103,4 +103,38 @@ test('two browsers share updates and downloads, with ownership enforced on remov
   } finally {
     await reader.cancel();
   }
+});
+
+test('production serves the original QR domain and privately serves the same design and assets', async () => {
+  const domain = 'licenciada-kathleen.vercel.app';
+  const live = 'https://' + domain;
+  const settings = {...env, VERCEL_ENV: 'production', VERCEL_PROJECT_PRODUCTION_URL: domain};
+  const site = createHomenaje(settings);
+  const home = await site.fetch(new Request(live));
+  assert.equal(home.status, 200);
+  assert.match(home.headers.get('Cache-Control'), /private, no-store/);
+  const html = await home.text();
+  assert.match(html, /Toca el sobre para leer/);
+  assert.match(html, /id="album-title">Álbum familiar/);
+  const headers = {cookie: home.headers.get('Set-Cookie').split(';')[0]};
+  for (const path of ['/estilos.css', '/homenaje.js', '/album.js', '/fonts/cormorant.woff2', '/fonts/dm-sans.woff2', '/media/recuerdo-09.webp']) {
+    const response = await site.fetch(new Request(live + path, {headers}));
+    assert.equal(response.status, 200, path);
+    assert.ok((await response.arrayBuffer()).byteLength > 100, path);
+  }
+  assert.equal((await site.fetch(new Request(live + '/media/recuerdo-09.webp'))).status, 401);
+  assert.equal((await site.fetch(new Request('https://unrelated.example/'))).status, 404);
+});
+
+test('a preview and the production album use separate private storage', async () => {
+  const privateBlob = fakeBlob();
+  const production = privateAlbum('test', 'production', privateBlob);
+  const preview = privateAlbum('test', 'preview', privateBlob);
+  const id = randomUUID();
+  const owner = randomUUID();
+  await production.add({id, owner, caption: '', createdAt: Date.now(), path: production.imagePath(id)}, 'fixture');
+  assert.equal((await production.snapshot(owner)).data.photos.length, 1);
+  assert.equal((await preview.snapshot(owner)).data.photos.length, 0);
+  assert.equal(await preview.photo(id), null);
+  assert.equal(await preview.remove(id, owner), false);
 });

@@ -1,150 +1,120 @@
 <!doctype html>
 <html lang="es-CO">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6ead8">
-<meta name="description" content="Una carta para la licenciada Kathleen">
-<meta name="robots" content="noindex">
-<script src="inicio.js"></script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎓%3C/text%3E%3C/svg%3E">
-<title>Licenciada Kathleen</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#faf4e9;color:#44283c;font-family:"Baskervville",Georgia,serif}
-main{max-width:48rem;margin:auto;text-align:center;padding:clamp(2rem,7vw,5rem) 1.25rem}
-h1{font-weight:400;font-size:clamp(3.5rem,11vw,7rem);letter-spacing:-.065em;line-height:.95;margin:.35em 0 .65em}
-h1 span{display:block;font:500 .22em/2 system-ui;text-transform:uppercase;letter-spacing:.27em}
-.scene{--w:min(78vw,21rem);max-width:32rem;margin:auto}
-@media(prefers-reduced-motion:no-preference){.scene{animation:entra 1.2s var(--espera,2.4s) backwards}}
-@keyframes entra{from{opacity:0;transform:translateY(1rem)}}
-.env-wrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .8s ease,opacity .5s}
-.env-inner{cursor:pointer;min-height:0;overflow:hidden;padding:3.8rem 0 .5rem}
-.env{display:block;position:relative;width:var(--w);aspect-ratio:1.5;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;perspective:900px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;animation:flota 4.5s ease-in-out infinite}
-.env:focus-visible{outline:2px solid #814857;outline-offset:8px;border-radius:6px}
-@keyframes flota{50%{transform:translateY(-.45rem) rotate(-.6deg)}}
-.open .env{animation-play-state:paused}
-.env>span{position:absolute;inset:0;display:block}
-.e-back{z-index:0;border-radius:4px;background:linear-gradient(#a16472,#814857);box-shadow:0 1rem 2rem #54304433}
-.e-peek{z-index:2;inset:7% 7% 9%!important;background:linear-gradient(#fffdf5,#fbefdc);border-radius:2px;transition:transform .9s cubic-bezier(.3,.7,.3,1) .45s}
-.e-pocket{z-index:3;border-radius:4px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);background:conic-gradient(from 0deg at 50% 58%,#d29599 0 119deg,#e1a9a9 119deg 242deg,#d89ea2 242deg)}
-.e-flap{z-index:4;transform-origin:50% 0;will-change:transform;clip-path:polygon(0 0,100% 0,50% 62%);background:linear-gradient(#f4d2ce,#e3aead);transition:transform .8s cubic-bezier(.4,0,.2,1),z-index 0s .35s}
-.e-seal{z-index:5;inset:auto!important;left:50%!important;top:62%!important;width:2.7rem;aspect-ratio:1;display:grid!important;place-items:center;transform:translate(-50%,-50%);border-radius:48% 51% 47% 49%;background:radial-gradient(at 35% 24%,#b25e70,#82374a 70%);color:#ffe6cc;font:italic 1.4rem Georgia,serif;border:3px double #c07a85;box-shadow:0 3px 5px #64354366;transition:transform .45s,opacity .35s}
-.open .e-flap{transform:rotateX(180deg);z-index:1}
-.open .e-peek{transform:translateY(-24%)}
-.open .e-seal{transform:translate(-40%,-95%) rotate(-18deg) scale(.8);opacity:0}
-.hint{display:block;margin-top:1.6rem;color:#684355;font-style:italic;font-size:1.1rem}
-.letter-wrap{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transform:translateY(1.5rem);transition:grid-template-rows .9s ease,opacity .6s,transform .9s,visibility 0s .9s}
-.read .env-wrap{grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .8s ease,opacity .5s,visibility 0s .8s}
-.read .letter-wrap{grid-template-rows:1fr;opacity:1;visibility:visible;transform:none;transition:grid-template-rows .9s ease .25s,opacity .7s ease .35s,transform .9s ease .25s,visibility 0s}
-.letter-inner{min-height:0;overflow:hidden;padding:0 .4rem 1.5rem}
-.letter-wrap:focus{outline:none}
-article{text-align:left;background:linear-gradient(105deg,#fffdf5,#fff7e9);padding:clamp(1.4rem,6vw,3rem);border:1px solid #dcc9b8;box-shadow:0 .6rem 1.5rem #58402b1f;font-size:clamp(1.08rem,4.3vw,1.2rem);line-height:1.7}
-article p{margin:0 0 1em}article p:last-child{margin-bottom:0}
-.read article p{animation:tinta .9s both ease-out}
-.read article p:nth-of-type(1){animation-delay:.9s}.read article p:nth-of-type(2){animation-delay:1.5s}.read article p:nth-of-type(3){animation-delay:2.2s}
-@keyframes tinta{from{opacity:0;transform:translateY(.5rem)}}
-.guardar{display:block;margin:1rem auto 0;padding:.7rem 1rem;border:0;background:none;color:#684355;font:inherit;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
-.petalo{position:fixed;top:-2rem;z-index:10;pointer-events:none;width:var(--s);height:calc(var(--s)*1.3);background:#e3aead;border-radius:80% 0 80% 0;opacity:.85;animation:cae var(--d) linear var(--r) forwards}
-@keyframes cae{to{transform:translate3d(var(--x),112vh,0) rotate(540deg);opacity:0}}
-html{-webkit-text-size-adjust:100%}
-body{min-height:100vh;min-height:100dvh}
-main{padding-inline:max(1.25rem,env(safe-area-inset-left),env(safe-area-inset-right));padding-bottom:calc(4rem + env(safe-area-inset-bottom))}
-#photos img{object-position:50% 30%}
-dialog img{max-height:72vh;max-height:72dvh}
-dialog button{padding:.7rem 1rem}
-.huecos[hidden]{display:none}
-@media(hover:hover){.env:hover{filter:brightness(1.04)}}
-@media(max-width:420px){.scene{--w:min(84vw,21rem)}.letter-inner{padding-inline:0}.e-seal{width:2.3rem;font-size:1.2rem}}
-@media(prefers-reduced-motion:reduce){.petalo{display:none}}
-figure{margin:2.5rem auto}img{max-width:100%;border:9px solid white;box-shadow:0 4px 16px #40263222}
-footer{margin:3.4rem auto 0;max-width:27rem;font-size:1.45rem;font-style:italic;line-height:1.4}
-footer:before{content:"✧";display:block;color:#976c52;margin-bottom:.7rem}
-@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf7f2">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="Una carta de Robert y un álbum familiar para celebrar la graduación de Kathleen.">
+  <title>Licenciada Kathleen</title>
+  <link rel="stylesheet" href="/estilos.css">
+  <script src="/homenaje.js" type="module"></script>
+  <script src="/album.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="#inicio"><span class="monogram" aria-hidden="true">K</span> <span>Licenciada Kathleen</span></a>
+      <nav aria-label="Homenaje"><a href="#carta">La carta</a><a href="#album">Álbum familiar</a></nav>
+    </div>
+  </header>
 
-main{overflow-x:clip}
-.title-word{display:block;white-space:nowrap}
-h1 .title-word:first-child{font:500 .22em/2 system-ui;text-transform:uppercase;letter-spacing:.27em}
-h1 .title-word:last-child{font:inherit;letter-spacing:inherit;text-transform:none}
-.letter{display:inline-block;position:relative;font-style:normal}
-.carrier{position:absolute;left:50%;top:100%;width:18px;height:28px;transform:translateX(-50%);font:16px/1 system-ui;letter-spacing:0;pointer-events:none}
-.title-word:last-child .carrier{scale:1.5;transform-origin:50% 0}
-.title-word:first-child{margin-bottom:1.5rem}
-.face,.shirt,.shoes{position:absolute;left:50%;translate:-50% 0}
-.face{top:0;z-index:1}
-.shirt{top:14px;width:10px;height:9px;border-radius:4px 4px 2px 2px;background:var(--shirt)}
-.shirt:before,.shirt:after{content:"";position:absolute;top:-6px;width:3px;height:10px;border-radius:3px;background:var(--shirt);transform-origin:bottom}
-.shirt:before{left:0;transform:rotate(-30deg)}
-.shirt:after{right:0;transform:rotate(30deg)}
-.shoes{top:22px;width:9px;height:5px;border-inline:3px solid #593e43;animation:steps .18s alternate infinite}
-@keyframes steps{to{transform:skewX(25deg) translateY(-1px)}}
-.js:not(.titulo-listo) h1{visibility:hidden}
-.para .shoes{animation:none}
-.saluda .shirt:after{animation:saludo .16s ease-in-out 4 alternate}
-.saluda .face{animation:alegre .16s ease-out 4 alternate}
-@keyframes saludo{from{transform:rotate(30deg)}to{transform:rotate(80deg)}}
-@keyframes alegre{to{transform:translateY(-3px)}}
-.polvo{position:absolute;left:50%;top:calc(100% + 26px);width:16px;height:6px;margin-left:-8px;border-radius:50%;background:#d9c2ab;opacity:0;pointer-events:none}
-#album{margin:3rem auto;max-width:38rem}
-#album h2{font-weight:400;font-size:2rem}
-.huecos,#photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}
-.hueco{aspect-ratio:4/3;display:grid;place-content:center;gap:.3rem;text-align:center;border:2px dashed #c9a99b;background:#fff8;color:#8a6677;font-style:italic;border-radius:2px}
-.hueco span{font-size:1.6rem;font-style:normal}
-#photos:empty{display:none}
-#photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}
-#photos button{cursor:zoom-in;background:white;padding:.45rem;border:0;box-shadow:0 4px 16px #40263222}
-#photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:0;box-shadow:none}
-dialog{background:#fffaf0;color:inherit;border:0;padding:1rem;max-width:min(94vw,54rem);text-align:center}
-dialog::backdrop{background:#301e28c9}
-dialog img{display:block;max-height:72vh;margin:auto;object-fit:contain}
-dialog button,#album label{font:inherit;color:#684355;cursor:pointer}
-dialog button{margin:.6rem .25rem 0}
-#album label{display:block;margin:1rem 0 .5rem}
-#album input{max-width:100%}
-@media(prefers-reduced-motion:reduce){html:not(.forzar) .carrier{display:none}}
-#aporte{margin:2rem auto;padding:1.3rem;border:1px solid #d9c6b3;border-radius:1rem;background:#fffaf0}
-#aporte input{display:block;max-width:100%;margin:1rem auto}
-#aporte button{padding:.7rem 1.2rem;background:#763b50;color:white;border:0;border-radius:2rem;cursor:pointer}
-#dedicatoria{display:block;max-width:100%;width:24rem;margin:.5rem auto;padding:.65rem;font:inherit}
-#photo-message{white-space:pre-wrap;overflow-wrap:anywhere}
-dialog img{max-width:100%;max-height:57dvh}
-#photos > div > button:first-child{width:100%}
-#photos .withdraw-photo{display:block;margin:.4rem auto;cursor:pointer;padding:.65rem 1rem;color:#763b50}
-</style></head><body><main>
-<h1><span>Licenciada</span> Kathleen</h1>
-<div class="scene" id="scene">
-<div class="env-wrap" id="envWrap"><div class="env-inner">
-<button class="env" type="button" aria-expanded="false" aria-controls="cartaWrap" aria-label="Abrir la carta de Robert"><span class="e-back"></span><span class="e-peek"></span><span class="e-flap"></span><span class="e-pocket"></span><span class="e-seal">K</span></button>
-<span class="hint">Toca el sobre para abrir tu carta</span></div></div>
-<div class="letter-wrap" id="cartaWrap" tabindex="-1" inert aria-hidden="true"><div class="letter-inner">
-<article><strong>Kathleen,</strong>
-<p>Mientras escogía las fotos para tu video, pensaba en qué decirte cuando se acabara la música. Al final quise dejarte esto por escrito para que lo puedas volver a leer cuando quieras.</p>
-<p>Qué bonito poder llamarte licenciada, hermana. Me alegra muchísimo verte llegar a este día y me siento muy orgulloso de ti. Te quiero mucho.</p>
-<p>Un abrazo de tu hermano,<br><em>Robert</em></p></article>
-<button class="guardar" id="guardar" type="button">Guardar la carta</button></div></div></div>
-<section id="album" aria-labelledby="album-title">
-<h2 id="album-title">Nuestros recuerdos</h2>
-<p id="album-feedback" role="status"></p><div id="photos"></div>
-<div id="vacio" class="huecos" aria-hidden="true"><div class="hueco"><span>📷</span>Aquí va una foto</div><div class="hueco"><span>📷</span>Aquí va una foto</div><div class="hueco"><span>📷</span>Aquí va una foto</div></div>
-<form id="aporte" hidden>
-<h3>Comparte un recuerdo de Kathleen</h3>
-<p>La foto que publiques aparecerá en el álbum y cualquier persona con el enlace podrá verla.</p>
-<input type="file" accept="image/*" required aria-label="Elegir una foto para Robert">
-<label for="dedicatoria">Mensaje opcional</label>
-<textarea id="dedicatoria" maxlength="120" rows="2" placeholder="Escribe un recuerdo para Kathleen"></textarea>
-<p>Podrás retirar tu foto desde este navegador mientras conserves los datos del sitio.</p>
-<button type="submit">Publicar foto en el álbum</button>
-<p role="status" aria-live="polite"></p>
-</form>
-</section>
-<dialog id="viewer" aria-label="Foto ampliada"><img alt=""><p id="photo-message"></p><div><a id="download-photo" download>Descargar foto</a><button type="button" id="remove-photo" hidden>Retirar mi foto</button><p id="photo-feedback" role="status"></p>
-<button type="button" id="previous">Anterior</button>
-<button type="button" id="dismiss" autofocus>Cerrar</button>
-<button type="button" id="next">Siguiente</button></div></dialog>
-<footer>De todos los nombres que tienes, mi favorito siempre va a ser «mi hermana».</footer>
-</main>
+  <main id="contenido">
+    <section class="shell hero" id="inicio" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <h1 id="titulo" aria-label="Licenciada Kathleen">
+          <span class="title-word title-prefix" aria-hidden="true">Licenciada</span>
+          <span class="title-word title-name" aria-hidden="true">Kathleen</span>
+        </h1>
+        <p>Hoy celebramos tu graduación en educación infantil. Te dejamos una carta y un álbum para que vuelvas a este día cuando quieras.</p>
+        <div class="actions">
+          <a class="button primary" href="#carta">Ver la carta</a>
+          <a class="button outline" href="#album">Ver el álbum</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <span class="spark star-top" aria-hidden="true">✦</span>
+        <span class="spark star-bottom" aria-hidden="true">✧</span>
+        <div class="back-print" aria-hidden="true"></div>
+        <figure class="hero-photo">
+          <img src="/media/recuerdo-09.webp" width="513" height="636" alt="Un abrazo en una de las fotos familiares">
+          <figcaption>Con todo nuestro cariño</figcaption>
+        </figure>
+      </div>
+    </section>
 
-<script src="album.js"></script></body></html>
+    <section class="letter-section" id="carta" aria-labelledby="carta-titulo">
+      <div class="shell letter-grid">
+        <div class="letter-intro">
+          <p class="eyebrow">De Robert para su hermana</p>
+          <h2 id="carta-titulo">Una carta para ti</h2>
+          <p>De todos los nombres que tienes, mi favorito siempre va a ser «mi hermana».</p>
+        </div>
+        <div class="letter-stage" id="scene">
+          <div class="env-wrap" id="env-wrap">
+            <button class="env" id="abrir-carta" type="button" aria-expanded="false" aria-controls="contenido-carta">
+              <span class="envelope" aria-hidden="true">
+                <span class="env-back"></span><span class="env-paper"></span><span class="env-flap"></span><span class="env-pocket"></span><span class="env-seal">K</span>
+              </span>
+              <span class="env-label">Toca el sobre para leer</span>
+            </button>
+          </div>
+          <div class="letter-wrap" id="contenido-carta" hidden>
+            <article class="letter-paper" tabindex="-1" aria-labelledby="saludo">
+              <h3 id="saludo">Kathleen,</h3>
+              <p>Mientras escogía las fotos para tu video, pensaba en qué decirte cuando se acabara la música. Al final quise dejarte esto por escrito para que lo puedas volver a leer cuando quieras.</p>
+              <p>Qué bonito poder llamarte licenciada, hermana. Me alegra muchísimo verte llegar a este día y me siento muy orgulloso de ti. Te quiero mucho.</p>
+              <p>Un abrazo de tu hermano,<br><em>Robert</em></p>
+            </article>
+            <button class="text-button" id="guardar-carta" type="button">Guardar en el sobre</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell album-section" id="album" aria-labelledby="album-title">
+      <div class="section-head">
+        <div>
+          <h2 id="album-title">Álbum familiar</h2>
+          <p>Comparte una foto con unas palabras para Kathleen.</p>
+        </div>
+        <button class="button primary" type="button" id="abrir-aporte" aria-expanded="false" aria-controls="aporte"><span aria-hidden="true">+</span> Añadir una foto</button>
+      </div>
+      <form id="aporte" class="upload" hidden>
+        <label for="foto">Tu foto</label>
+        <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="ayuda-foto">
+        <p class="help" id="ayuda-foto">JPG, PNG o WebP, hasta 15 MB.</p>
+        <label for="dedicatoria">Mensaje <span class="help">(opcional)</span></label>
+        <textarea id="dedicatoria" name="dedicatoria" maxlength="160" rows="3" placeholder="Escribe un recuerdo para Kathleen"></textarea>
+        <p>Quienes tengan acceso al álbum podrán ver y descargar tu foto. Puedes eliminarla desde este navegador mientras conserves los datos del sitio.</p>
+        <div class="actions">
+          <button class="button primary" type="submit">Compartir en el álbum</button>
+          <button class="button outline" id="cerrar-aporte" type="button">Cerrar</button>
+        </div>
+        <p id="aporte-feedback" class="feedback" role="status"></p>
+      </form>
+      <p id="album-feedback" class="feedback" role="status"></p>
+      <ul id="photos" class="photos" aria-label="Recuerdos familiares"></ul>
+      <noscript><p>Activa JavaScript para abrir la carta y usar el álbum.</p></noscript>
+    </section>
+  </main>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-inner">
+      <div class="viewer-head">
+        <h2 id="viewer-title">Recuerdo familiar</h2>
+        <button class="text-button" type="button" id="dismiss" autofocus>Cerrar <span aria-hidden="true">×</span></button>
+      </div>
+      <img id="full-photo" alt="">
+      <p id="photo-message" hidden></p>
+      <div class="viewer-actions">
+        <a class="button outline" id="download-photo" download>Descargar foto</a>
+        <button class="text-button" type="button" id="remove-photo" hidden>Eliminar mi foto</button>
+      </div>
+      <p id="photo-feedback" class="feedback" role="status"></p>
+    </div>
+  </dialog>
+  <footer><div class="shell footer-inner"><span class="monogram" aria-hidden="true">K</span><span>Para Kathleen, con cariño de su familia.</span></div></footer>
+</body>
+</html>

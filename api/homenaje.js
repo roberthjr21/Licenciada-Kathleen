@@ -54,7 +54,7 @@ originals.forEach((file, index) => {
 
 const familyPhotos = new Map();
 function assetBytes(file, type) {
-  if (type !== 'image/webp') return readFile(resolve('web', file));
+  if (type !== 'image/webp') return readFile(resolve(file));
   if (!familyPhotos.has(file)) {
     const pending = sharp(resolve(file), {limitInputPixels: 8_000_000}).autoOrient()
       .resize({width: 1180, height: 1180, fit: 'inside', withoutEnlargement: true})
@@ -208,18 +208,20 @@ function pathnameFrom(url) {
   return url.pathname === '/index.html' ? '/' : url.pathname;
 }
 
-function previewHost(url, env) {
-  return env.VERCEL_ENV === 'preview' && url.protocol === 'https:' &&
-    [env.VERCEL_URL, env.VERCEL_BRANCH_URL].filter(Boolean).includes(url.host);
+function deploymentHost(url, env) {
+  if (url.protocol !== 'https:') return false;
+  const hosts = [env.VERCEL_URL, env.VERCEL_BRANCH_URL];
+  if (env.VERCEL_ENV === 'production') hosts.push(env.VERCEL_PROJECT_PRODUCTION_URL);
+  else if (env.VERCEL_ENV !== 'preview') return false;
+  return hosts.includes(url.host);
 }
 
 export function createHomenaje(env, makeAlbum = privateAlbum) {
   return {
     async fetch(request) {
       const url = new URL(request.url);
-      // Vercel authenticates access at the edge. Serving only these hostnames
-      // also keeps the function closed if the build is aliased to production.
-      if (!previewHost(url, env)) return error(404, 'Vista no disponible.');
+      // Vercel Authentication covers all deployments, including the QR domain.
+      if (!deploymentHost(url, env)) return error(404, 'Vista no disponible.');
       const token = env.KATHLEEN_READ_WRITE_TOKEN;
       if (!token) return error(503, 'El álbum privado no está configurado.');
       const owner = visitor(request, token);
@@ -241,7 +243,7 @@ export function createHomenaje(env, makeAlbum = privateAlbum) {
           return reply(bytes, 200, headers);
         }
         if (!owner) return error(401, 'Abre primero el homenaje en esta ventana.');
-        const store = makeAlbum(token);
+        const store = makeAlbum(token, env.VERCEL_ENV);
         if (pathname === '/api/fotos') {
           if (method === 'GET') return json((await store.snapshot(owner)).data);
           if (method === 'POST') return await upload(request, store, owner);
